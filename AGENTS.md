@@ -1,3 +1,11 @@
+---
+name: Agent Entry File
+description: Entry point for AI agents working in LXAgents-Skills/template. Summarizes the repository and links to detailed docs, skills, current state, and history.
+tags:
+  - agents/entry
+updated: 2026-12-04
+---
+
 # AGENTS.md
 
 This repository is `LXAgents-Skills/template`: a Skill MCP server in Rust 1.88+, on the official
