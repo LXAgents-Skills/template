@@ -4,6 +4,50 @@ The template's only version. It is copied, never released, so it stays at `0.0.0
 repository made from it starts its own history there. Each change to the template adds a dated
 section below, newest first.
 
+## 2026-12-04 — Convert to a skill repository
+
+The template is no longer a Skill MCP server. It is the Claude Code plugin `lxagents-template`,
+which is also its own one-plugin marketplace, and its product is Agent Skills under `skills/`.
+The one example tool is now the example skill. A copy is renamed with `scripts/init.sh`
+instead of `cargo xtask init`. The version stays `0.0.0`.
+
+### Added
+
+- `.claude-plugin/plugin.json` (`lxagents-template`, version `0.0.0`) and
+  `.claude-plugin/marketplace.json` (one plugin, source `./`).
+- `skills/example-guide/SKILL.md`, from `content/example/example-guide.md`. Installed, it is
+  `lxagents-template:example-guide`.
+- `scripts/validate.sh`: checks the manifests, every skill's frontmatter, and the agent docs.
+- `scripts/init.sh --org <Org> --repo <repo> [--description <text>] [--force]`: renames the
+  plugin in both manifests, replaces the template's name and slug in every markdown file,
+  strips `<!-- template-only -->` blocks, removes the template's version doc, history,
+  decisions and release notes, writes a fresh `.agents/` skeleton with one
+  "initialize from template" history entry, and runs `scripts/validate.sh`. It refuses to run
+  on the template itself without `--force`, and a second run changes nothing.
+- `wiki/guides/add-a-skill.md`.
+- `.agents/` in the memory layout: `plugin/` and `template/` domain docs, the add-a-skill and
+  maintain-agent-docs procedures, `state/`, `history/` and `decisions/`.
+
+### Modified
+
+- `AGENTS.md` is a short entry file with frontmatter; it no longer tells agents to call MCP
+  tools at session start.
+- The former task records are history entries, and their decisions are decision records.
+- `README.md`, the install, create-a-new-repository, overview and architecture pages describe
+  the plugin. Install with
+  `/plugin install lxagents-template --marketplace LXAgents-Skills/template`, or clone and run
+  `claude --plugin-dir <clone>`.
+
+### Deleted
+
+- The Rust server and everything that built or tested it: `src/`, `build.rs`, `Cargo.toml`,
+  `Cargo.lock`, `tests/`, `xtask/`, `.cargo/`, `Dockerfile`, `.dockerignore`.
+- `content/` and its hub `content/automation.md`: each skill's description is its own trigger.
+  Tool IDs (`lxagents_skills_template_*`) no longer exist.
+- `.agents/index/`, `.agents/memory/`, `.agents/rules/` (including the server-only tool-ID,
+  HTTP-auth and automation-hub rules) and `.agents/wiki/`.
+- `wiki/guides/add-a-tool.md`, `wiki/environments/docker.md`, `wiki/environments/env.md`.
+
 ## 2026-11-15 — Migrate to Rust
 
 The server, its tests and the rename step are Rust, on the official MCP SDK (`rmcp` 3.10) with

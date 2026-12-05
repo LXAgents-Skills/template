@@ -8,6 +8,4 @@ updated: 2026-12-04
 
 # Open Work
 
-## In Progress
-
-- [ ] Convert the template to a skill repository: tasks 1 to 3 of 4 landed, through `docs/agents-memory`, evidence: [[2026-12-04-skill-repo-conversion]]
+No work is in progress or planned.
