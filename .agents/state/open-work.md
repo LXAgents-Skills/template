@@ -10,4 +10,4 @@ updated: 2026-12-04
 
 ## In Progress
 
-- [ ] Convert the template to a skill repository: tasks 1 and 2 of 4 landed, through `refactor/skill-repo`, evidence: [[2026-12-04-skill-repo-conversion]]
+- [ ] Convert the template to a skill repository: tasks 1 to 3 of 4 landed, through `docs/agents-memory`, evidence: [[2026-12-04-skill-repo-conversion]]

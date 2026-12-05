@@ -49,3 +49,17 @@ Landed. The Rust server is removed: `src/`, `build.rs`, `Cargo.toml`, `Cargo.loc
 - So that `scripts/validate.sh` passes before the docs task: `AGENTS.md` gained its frontmatter, and `.agents/memory/tasks/template-version.md` became `template-version-pin.md` (it shared a file name with `.agents/rules/template-version.md`).
 
 Checks: `scripts/validate.sh` OK (1 skill); `claude plugin validate .` passed with the icon warning and the README install-line advice (fixed in task 3). `scripts/init.sh` on a copy in `/tmp`: refused without `--force` (the copy's remote is the template), renamed to `Acme-Corp/my-skills` with it, and a second run reported "already initialized".
+
+### Task 3 — docs/agents-memory
+
+Landed. `AGENTS.md` and `.agents/` follow the memory layout; `README.md` and `wiki/` describe a skill repository.
+
+- `AGENTS.md`: memory entry-file shape (frontmatter, map, boundaries, links, Working Rules). The "Shared instruction tools" table and every instruction to call `lxagents_skills_*` tools at session start are gone. Template-only text stays between the markers.
+- Converted: `.agents/rules/repository.md` and `.agents/wiki/context/repository-map.md` became [[plugin-layout]] and [[skill-format]]; `.agents/rules/tool-authoring.md` became the procedure [[add-a-skill]]; `.agents/rules/template-version.md` became the domain doc [[template-version]] plus [[0001-pin-template-at-0-0-0]], both removed by `scripts/init.sh`; [[template-init]] documents the script. [[maintain-agent-docs]] added.
+- Dropped as server-only: `.agents/rules/tool-ids.md` (tool IDs and `OVERRIDE_BASES`), `.agents/rules/http-auth.md` (`MCP_AUTH_TOKEN`, `Host` check), `.agents/rules/automation-hub.md` (the `content/automation.md` hub).
+- Deleted: `.agents/index/` (all six routers). Their role is taken by `AGENTS.md`, [[history-index]] and [[decisions-index]].
+- `.agents/memory/tasks/*.md` became history entries dated from their own commits: [[2026-11-11-template-repo]], [[2026-11-11-template-version-pin]], [[2026-11-11-typescript-migration]], [[2026-11-15-rust-migration]]. Their decisions became [[0002-typescript-built-to-dist]] and [[0003-rust-server-on-rmcp]] (both superseded), and this conversion is [[0004-skill-repository-not-mcp-server]] and [[0005-rename-copies-with-init-sh]].
+- State: [[project-status]], [[known-issues]] (no plugin icon) added; [[open-work]] updated.
+- `wiki/guides/add-a-tool.md` became `add-a-skill.md`; `create-a-new-repository.md` describes `scripts/init.sh`; `install-by-git-clone.md` installs the plugin from its marketplace or a clone; `wiki/information/overview.md` and `architecture.md` rewritten; `wiki/environments/` (Docker, environment variables) deleted.
+- `README.md` rewritten with the install line `claude plugin validate .` asks for. `.claude/CLAUDE.md` still only imports `AGENTS.md`; its comment no longer names another plugin.
+- `scripts/init.sh` writes a known issue for the missing icon into the fresh `known-issues.md`.
