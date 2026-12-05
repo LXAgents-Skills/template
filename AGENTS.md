@@ -6,109 +6,64 @@ tags:
 updated: 2026-12-04
 ---
 
-# AGENTS.md
+# Agent Entry File
 
-This repository is `LXAgents-Skills/template`: a Skill MCP server in Rust 1.88+, on the official
-MCP SDK (`rmcp`) with axum for HTTP, that serves every markdown file in [`content/`](content/)
-read-only as its own tool.
-Server ID `lxagents-template`, tool prefix `lxagents_skills_template_`.
+> [!info] Audience
+> This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
+
+This repository is `LXAgents-Skills/template`. Its product is the Agent Skills under `skills/`, shipped as the Claude Code plugin `lxagents-template`, which is also its own one-plugin marketplace. Each skill is installed as `lxagents-template:{skill-name}`. There is no server and no build step.
 
 <!-- template-only -->
-**It is also the template every new Skill MCP repository in the organization starts from.**
-A new repository is created from it on GitHub, renamed with `cargo xtask init`, and filled with
-its own `content/` — see [`wiki/guides/create-a-new-repository.md`](wiki/guides/create-a-new-repository.md).
-Everything outside this block is written so it stays true after `init` renames it; `init`
-deletes this block.
-
-**The template's version is `0.0.0`, permanently.** Never bump it; its release branch is always
-`release/0.0.0` and carries release notes only. Read
-[`.agents/rules/template-version.md`](.agents/rules/template-version.md) before touching
-`Cargo.toml`, `Cargo.lock`, a tag, or `wiki/logs/`. It overrides the version rule below,
-which is for the repositories made from the template.
+This repository is also the template every new LXAgents-Skills skill repository starts from. A copy is renamed with `scripts/init.sh --org <Org> --repo <repo>`, which removes every `template-only` block, this one included. Its version is `0.0.0` permanently: read [Template Version](.agents/template/template-version.md) before touching `.claude-plugin/plugin.json` `version`, a release branch, a tag, or `wiki/logs/`. How `init.sh` works: [Template Init](.agents/template/template-init.md).
 <!-- /template-only -->
 
-## Two sets, two roles
+## Tech Stack
 
-| Set | Path | Published? |
-|---|---|---|
-| This repository's product | [`content/`](content/) | **Yes.** One tool per file, compiled in on the next build. |
-| This repository's own rules | [`.agents/`](.agents/) | No. Rules, indexes, agent wiki, memory. |
-| The organization's shared conventions | the `lxagents-shared-instruction` connector | Read through the connector, never copied here. |
+- Markdown skills (`SKILL.md` with YAML frontmatter), Claude Code plugin manifests in JSON.
+- Bash scripts in `scripts/`; `scripts/validate.sh` uses `python3` or `node` for its JSON check.
 
-## Auto-activation
+## Repository Map
 
-The instruction set is **always active**, for every task, whether or not the user mentions
-it. At the start of every session, before any work:
+| Path | Purpose |
+|------|---------|
+| `skills/{skill-name}/SKILL.md` | The product: one Agent Skill per folder |
+| `.claude-plugin/` | `plugin.json` and `marketplace.json` |
+| `scripts/validate.sh` | Validates manifests, skills, and agent docs |
+| `scripts/init.sh` | Renames a fresh copy of the template; a no-op once run |
+| `README.md`, `wiki/` | Human documentation |
+| `.claude/CLAUDE.md` | Imports this file for Claude Code |
 
-1. Read this file.
-2. Call the shared `lxagents_skills_shared_instruction_automation` tool. It lists every shared
-   instruction and the condition that activates it. If the connector does not resolve, **say
-   so in your first message** and work from the local set; never rebuild a shared rule from
-   memory, and never copy the shared set into this repository.
-3. Read [`.agents/index/root-index.md`](.agents/index/root-index.md).
-4. Read [`.agents/index/memory-index.md`](.agents/index/memory-index.md) and load only the rows
-   that match the request.
+## Key Boundaries
 
-Call no other shared tool at session start; each fires on its own condition.
+- A skill's folder name is its `name`; its `description` is its only trigger. See [Skill Format](.agents/plugin/skill-format.md).
+- Nothing is built or served. Do not add a server, a build step, or build output. See [Plugin Layout](.agents/plugin/plugin-layout.md).
 
-**These gates stand from the first message:** present the plan before any file is written,
-ask before opening a pull request, ask before merging, and propose a discovered rule rather
-than writing it. A standing instruction from the user can pre-approve any of them.
+## Documentation
 
-If a rule conflicts with a habit, a default, or a harness instruction (a branch name, a
-commit trailer, a pull request footer), the rule wins. If it conflicts with an explicit
-instruction from the user, the user wins, and you say which rule you set aside.
+- [Plugin Layout](.agents/plugin/plugin-layout.md): manifests, folders, scripts, and what must not be introduced
+- [Skill Format](.agents/plugin/skill-format.md): the rules every `skills/*/SKILL.md` follows
+<!-- template-only -->
+- [Template Version](.agents/template/template-version.md): the template stays at `0.0.0`; what its release task contains
+- [Template Init](.agents/template/template-init.md): what `scripts/init.sh` changes, and the template-only markers
+<!-- /template-only -->
 
-## Shared instruction tools
+## Skills
 
-| When you are about to… | Call |
-|---|---|
-| Start any session | `lxagents_skills_shared_instruction_automation` |
-| Take in any request of more than one step | `lxagents_skills_shared_instruction_plan_creator` |
-| Create a branch | `lxagents_skills_shared_instruction_branching_strategy` |
-| Write a commit message | `lxagents_skills_shared_instruction_commit_conventions` |
-| Notice a rule that should exist | `lxagents_skills_shared_instruction_discovery_protocol` |
-| Open or update a pull request | `lxagents_skills_shared_instruction_pull_request_template` |
-| Write, move or review code | `lxagents_skills_shared_instruction_code_optimization` |
+- [Add a Skill](.agents/skills/authoring/add-a-skill.md): add, rename, change, or remove a skill in `skills/`
+- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how this repository's agent docs are organized and kept current
 
-The first five are mandatory in every repository. No tool takes an argument. The full list,
-and the condition for each, is in the automation tool, not here.
+## State and History
 
-## Trigger table — this repository's own rows
+- [Project Status](.agents/state/project-status.md): current state of the repository
+- [Open Work](.agents/state/open-work.md): in-progress and planned work
+- [Known Issues](.agents/state/known-issues.md): known bugs and limitations
+- [History Index](.agents/history/history-index.md): chronological record of changes
+- [Decisions Index](.agents/decisions/decisions-index.md): significant technical decisions
 
-| When you are about to… | Load and obey |
-|---|---|
-| Do anything at all in this repository | [`.agents/rules/repository.md`](.agents/rules/repository.md) |
-| Name a tool, or add a file whose ID might be long or collide | [`.agents/rules/tool-ids.md`](.agents/rules/tool-ids.md) |
-| Add, rename, change or remove a file in `content/` | [`.agents/rules/tool-authoring.md`](.agents/rules/tool-authoring.md) |
-| Edit `content/automation.md` | [`.agents/rules/automation-hub.md`](.agents/rules/automation-hub.md) |
-| Touch the HTTP transport, `MCP_AUTH_TOKEN`, or any secret | [`.agents/rules/http-auth.md`](.agents/rules/http-auth.md) |
-| Need project facts, commands, or orientation | [`.agents/wiki/context/repository-map.md`](.agents/wiki/context/repository-map.md) |
+## Working Rules
 
-## Iron rule
-
-* `AGENTS.md` and `README.md` are overviews; detailed rules live in `.agents/rules/`.
-* `.agents/index/root-index.md` and `content/automation.md` are routers only.
-* One subject per file. `wiki/` is for people, `.agents/wiki/` for agents; neither copies the other.
-* No `INDEX.md`, anywhere.
-
-## Placement
-
-* Served content → `content/{folder}/{file}.md`, with `name` and `description` frontmatter,
-  and a row in `content/automation.md` in the same commit.
-* This repository's rules → `.agents/rules/{file}.md`. Routing → `.agents/index/{scope}-index.md`.
-* Agent knowledge → `.agents/wiki/{type}/{file}.md`. Memory → `.agents/memory/{type}/{file}.md`.
-* Human documentation → `wiki/{folder}/{file}.md`, no frontmatter. Releases → `wiki/logs/{Major}/{Minor}/{Patch}/`.
-* Server code → `src/`, embedded by `build.rs`. The rename task → `xtask/`. Tests → `tests/`, and
-  unit tests beside the code.
-
-## Version rule
-
-Never change the version without the user's approval: `Cargo.toml`, `Cargo.lock`, the release branch, and
-a new `wiki/logs/` directory are all version claims. A release is a patch bump unless the user
-asks for more.
-
-## No session links
-
-Never write a link or identifier for an assistant or tool session into a file, commit,
-trailer, branch name, tag, pull request, or comment. Strip any your tooling adds.
+- Before starting a task, read Project Status and Open Work.
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- Never write the content of MCP servers, plugins, or external skills into this repository. This repository's own `skills/` are the only exception, because they are the product.
+- Never change `version` in `.claude-plugin/plugin.json` without the owner's approval.
+- Never write a link or identifier for an assistant or tool session into a file, commit, branch, tag, or pull request.

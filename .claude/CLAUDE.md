@@ -12,8 +12,7 @@ The import path is relative to THIS file, not to the repository root, so it has
 to be ../AGENTS.md. Writing @AGENTS.md would resolve to .claude/AGENTS.md, which
 does not exist.
 
-Do not paste AGENTS.md content into this file. A second copy is the thing the
-shared instruction set forbids, and for the same reason: the copy goes stale and
+Do not paste AGENTS.md content into this file. A second copy goes stale and
 then quietly overrides the original.
 
 Claude Code strips block level HTML comments before injecting the file, so this
