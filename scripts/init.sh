@@ -100,8 +100,10 @@ rewrite() {
 strip_template_only() {
   awk '
     /^[[:space:]]*<!-- template-only -->[[:space:]]*$/ { skip = 1; next }
-    /^[[:space:]]*<!-- \/template-only -->[[:space:]]*$/ { skip = 0; next }
-    !skip { print }
+    /^[[:space:]]*<!-- \/template-only -->[[:space:]]*$/ { skip = 0; joined = 1; next }
+    skip { next }
+    joined && blank && /^[[:space:]]*$/ { next }
+    { print; joined = 0; blank = ($0 ~ /^[[:space:]]*$/) }
     END { if (skip) exit 3 }
   '
 }
@@ -211,7 +213,12 @@ updated: $today
 
 # Known Issues
 
-No known issues are recorded.
+## No Plugin Icon ^no-icon
+
+- **Where:** \`.claude-plugin/\`
+- **Symptom:** \`claude plugin validate .\` warns \`ICON_MISSING\`.
+- **Workaround:** None needed; the warning does not fail validation.
+- **Evidence:** \`claude plugin validate .\` output
 EOF
 
 cat > .agents/history/history-index.md <<EOF
