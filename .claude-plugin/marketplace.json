@@ -1,0 +1,11 @@
+{
+  "name": "lxagents-template",
+  "owner": { "name": "LXAgents" },
+  "plugins": [
+    {
+      "name": "lxagents-template",
+      "source": "./",
+      "description": "Template for LXAgents skill repositories: a Claude Code plugin whose skills/ folders are Agent Skills. Holds one example skill."
+    }
+  ]
+}

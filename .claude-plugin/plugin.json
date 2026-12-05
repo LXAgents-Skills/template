@@ -1,0 +1,10 @@
+{
+  "name": "lxagents-template",
+  "displayName": "LXAgents Template",
+  "version": "0.0.0",
+  "description": "Template for LXAgents skill repositories: a Claude Code plugin whose skills/ folders are Agent Skills. Holds one example skill.",
+  "author": { "name": "LXAgents" },
+  "repository": "https://github.com/LXAgents-Skills/template",
+  "license": "MIT",
+  "keywords": ["skills", "agent-skills", "lxagents", "template"]
+}
