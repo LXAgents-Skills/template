@@ -19,10 +19,10 @@ The template stops being a Rust Skill MCP server. It becomes a Claude Code plugi
 
 | # | Task | Branch | PR |
 |---|------|--------|----|
-| 1 | This record and the minimal memory skeleton | `plan/skill-repo` | |
-| 2 | Remove the Rust server; `content/` to `skills/`; plugin manifests, `scripts/validate.sh`, `scripts/init.sh` | `refactor/skill-repo` | |
-| 3 | `AGENTS.md` and `.agents/` in the memory layout; `README.md` and `wiki/` for a skill repository | `docs/agents-memory` | |
-| 4 | Release notes in `wiki/logs/0/0/0/CHANGELOG.md`; close this record | `release/0.0.0` | |
+| 1 | This record and the minimal memory skeleton | `plan/skill-repo` | #19 |
+| 2 | Remove the Rust server; `content/` to `skills/`; plugin manifests, `scripts/validate.sh`, `scripts/init.sh` | `refactor/skill-repo` | #20 |
+| 3 | `AGENTS.md` and `.agents/` in the memory layout; `README.md` and `wiki/` for a skill repository | `docs/agents-memory` | #21 |
+| 4 | Release notes in `wiki/logs/0/0/0/CHANGELOG.md`; close this record | `release/0.0.0` | #22 |
 
 Each branch stacks on the one before it.
 
@@ -63,3 +63,17 @@ Landed. `AGENTS.md` and `.agents/` follow the memory layout; `README.md` and `wi
 - `wiki/guides/add-a-tool.md` became `add-a-skill.md`; `create-a-new-repository.md` describes `scripts/init.sh`; `install-by-git-clone.md` installs the plugin from its marketplace or a clone; `wiki/information/overview.md` and `architecture.md` rewritten; `wiki/environments/` (Docker, environment variables) deleted.
 - `README.md` rewritten with the install line `claude plugin validate .` asks for. `.claude/CLAUDE.md` still only imports `AGENTS.md`; its comment no longer names another plugin.
 - `scripts/init.sh` writes a known issue for the missing icon into the fresh `known-issues.md`.
+
+### Task 4 — release/0.0.0
+
+Landed. A dated "Convert to a skill repository" section at the top of `wiki/logs/0/0/0/CHANGELOG.md`. `.claude-plugin/plugin.json` stays at `0.0.0`; no tag. PR column filled. The open-work item is removed and [[project-status]] updated. Record done.
+
+## Verification
+
+- `scripts/validate.sh`: `OK: 1 skill(s) valid`.
+- `claude plugin validate .`: passed, one warning, `ICON_MISSING` (see [[known-issues]]).
+- `scripts/init.sh` on a copy in `/tmp`: refused without `--force` while the remote was the template; renamed to `LXAgents-Skills/my-skills` with `--force`; a second run reported "already initialized"; with a non-template remote it ran without `--force`. In each copy `scripts/validate.sh` and `claude plugin validate .` passed, every wikilink resolved, and no template-only text remained.
+
+## Agent Docs Updated
+
+- `AGENTS.md`, [[plugin-layout]], [[skill-format]], [[template-version]], [[template-init]], [[add-a-skill]], [[maintain-agent-docs]], [[project-status]], [[open-work]], [[known-issues]], [[history-index]], [[decisions-index]], decisions 0001 to 0005, and four converted history entries.

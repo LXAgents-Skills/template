@@ -9,7 +9,7 @@ updated: 2026-12-04
 # Project Status
 
 > [!abstract] Snapshot
-> The template is the Claude Code plugin `lxagents-template`, version `0.0.0` permanently, holding one example skill. `scripts/init.sh` renames a copy into a new skill repository. The conversion from the Rust server is in progress, see [[open-work]].
+> The template is the Claude Code plugin `lxagents-template`, version `0.0.0` permanently, holding one example skill. `scripts/init.sh` renames a copy into a new skill repository. It was converted from a Rust Skill MCP server on 2026-12-04.
 
 ## Implemented Capabilities
 
