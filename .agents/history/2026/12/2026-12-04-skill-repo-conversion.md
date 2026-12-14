@@ -55,7 +55,7 @@ Checks: `scripts/validate.sh` OK (1 skill); `claude plugin validate .` passed wi
 Landed. `AGENTS.md` and `.agents/` follow the memory layout; `README.md` and `wiki/` describe a skill repository.
 
 - `AGENTS.md`: memory entry-file shape (frontmatter, map, boundaries, links, Working Rules). The "Shared instruction tools" table and every instruction to call `lxagents_skills_*` tools at session start are gone. Template-only text stays between the markers.
-- Converted: `.agents/rules/repository.md` and `.agents/wiki/context/repository-map.md` became [[plugin-layout]] and [[skill-format]]; `.agents/rules/tool-authoring.md` became the procedure [[add-a-skill]]; `.agents/rules/template-version.md` became the domain doc [[template-version]] plus [[0001-pin-template-at-0-0-0]], both removed by `scripts/init.sh`; [[template-init]] documents the script. [[maintain-agent-docs]] added.
+- Converted: `.agents/rules/repository.md` and `.agents/wiki/context/repository-map.md` became [[plugin-layout]] and [[skill-format]]; `.agents/rules/tool-authoring.md` became the procedure [Add a Skill](../../../skills/add-a-skill/SKILL.md); `.agents/rules/template-version.md` became the domain doc [[template-version]] plus [[0001-pin-template-at-0-0-0]], both removed by `scripts/init.sh`; [[template-init]] documents the script. [Maintain Agent Docs](../../../skills/maintain-agent-docs/SKILL.md) added.
 - Dropped as server-only: `.agents/rules/tool-ids.md` (tool IDs and `OVERRIDE_BASES`), `.agents/rules/http-auth.md` (`MCP_AUTH_TOKEN`, `Host` check), `.agents/rules/automation-hub.md` (the `content/automation.md` hub).
 - Deleted: `.agents/index/` (all six routers). Their role is taken by `AGENTS.md`, [[history-index]] and [[decisions-index]].
 - `.agents/memory/tasks/*.md` became history entries dated from their own commits: [[2026-11-11-template-repo]], [[2026-11-11-template-version-pin]], [[2026-11-11-typescript-migration]], [[2026-11-15-rust-migration]]. Their decisions became [[0002-typescript-built-to-dist]] and [[0003-rust-server-on-rmcp]] (both superseded), and this conversion is [[0004-skill-repository-not-mcp-server]] and [[0005-rename-copies-with-init-sh]].
@@ -76,4 +76,4 @@ Landed. A dated "Convert to a skill repository" section at the top of `wiki/logs
 
 ## Agent Docs Updated
 
-- `AGENTS.md`, [[plugin-layout]], [[skill-format]], [[template-version]], [[template-init]], [[add-a-skill]], [[maintain-agent-docs]], [[project-status]], [[open-work]], [[known-issues]], [[history-index]], [[decisions-index]], decisions 0001 to 0005, and four converted history entries.
+- `AGENTS.md`, [[plugin-layout]], [[skill-format]], [[template-version]], [[template-init]], [Add a Skill](../../../skills/add-a-skill/SKILL.md), [Maintain Agent Docs](../../../skills/maintain-agent-docs/SKILL.md), [[project-status]], [[open-work]], [[known-issues]], [[history-index]], [[decisions-index]], decisions 0001 to 0005, and four converted history entries.
