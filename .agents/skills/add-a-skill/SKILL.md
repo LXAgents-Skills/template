@@ -1,13 +1,9 @@
 ---
-name: Add a Skill
+name: add-a-skill
 description: Add, rename, change, or remove a skill under skills/ in this repository. Use it whenever a skills/*/SKILL.md file or folder is created, edited, moved, or deleted.
-tags:
-  - agents/skill
-  - area/plugin
-related:
-  - "[[skill-format]]"
-  - "[[plugin-layout]]"
-updated: 2026-12-04
+metadata:
+  tags: agents/skill area/plugin
+  updated: "2026-12-04"
 ---
 
 # Add a Skill

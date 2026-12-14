@@ -6,7 +6,7 @@ tags:
   - area/plugin
 related:
   - "[[plugin-layout]]"
-  - "[[add-a-skill]]"
+  - "[Add a Skill](../skills/add-a-skill/SKILL.md)"
 source-paths:
   - skills/
   - scripts/validate.sh

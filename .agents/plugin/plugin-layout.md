@@ -6,7 +6,7 @@ tags:
   - area/plugin
 related:
   - "[[skill-format]]"
-  - "[[add-a-skill]]"
+  - "[Add a Skill](../skills/add-a-skill/SKILL.md)"
 source-paths:
   - .claude-plugin/
   - skills/

@@ -49,8 +49,8 @@ This repository is also the template every new LXAgents-Skills skill repository 
 
 ## Skills
 
-- [Add a Skill](.agents/skills/authoring/add-a-skill.md): add, rename, change, or remove a skill in `skills/`
-- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how this repository's agent docs are organized and kept current
+- [Add a Skill](.agents/skills/add-a-skill/SKILL.md): add, rename, change, or remove a skill in `skills/`
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): how this repository's agent docs are organized and kept current
 
 ## State and History
 
@@ -63,7 +63,7 @@ This repository is also the template every new LXAgents-Skills skill repository 
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
-- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).
 - Never write the content of MCP servers, plugins, or external skills into this repository. This repository's own `skills/` are the only exception, because they are the product.
 - Never change `version` in `.claude-plugin/plugin.json` without the owner's approval.
 - Never write a link or identifier for an assistant or tool session into a file, commit, branch, tag, or pull request.
