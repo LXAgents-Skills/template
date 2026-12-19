@@ -6,8 +6,7 @@ description: Example skill that shows the folder, frontmatter and shape every sk
 # Example Guide
 
 This skill lives in `skills/example-guide/SKILL.md`. Its name, `example-guide`, is its folder
-name. Installed as part of the `lxagents-template` plugin it is the skill
-`lxagents-template:example-guide`.
+name, and the plugin's name is the namespace clients put in front of it.
 
 Every skill in `skills/` follows the same shape:
 
@@ -18,7 +17,10 @@ Every skill in `skills/` follows the same shape:
   The `description` is what an agent reads to decide whether to use the skill, so it says what
   the skill is and when to use it, not only what it is called. At most 1024 characters, no
   angle brackets.
-* **One subject.** A skill is complete on its own. If it needs a fact from elsewhere, it
-  states that fact in a sentence of its own.
+* **One subject.** A skill is complete on its own and never names another skill. If it needs
+  a fact from elsewhere, it states that fact in a sentence of its own.
+* **One entry in `skills/auto/SKILL.md`**, the index every session reads: title, id,
+  description copied from the skill, trigger, untrigger. `auto` is the only skill that
+  lists others.
 
 Delete this skill when the repository has its own skills.
