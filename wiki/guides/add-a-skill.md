@@ -37,7 +37,9 @@ linked from the body.
 
 ## 3. List it
 
-Add a row to the skill table in `README.md`.
+Add a row to the skill table in `README.md`, and an entry to `skills/auto/SKILL.md` with the skill's
+title, id, description copied word for word, trigger, and untrigger. A skill never names another
+skill: only `auto` lists them.
 
 ## 4. Check it
 
@@ -47,7 +49,8 @@ claude plugin validate .
 ```
 
 `scripts/validate.sh` fails if the name and folder differ, the name is not kebab-case or too
-long, or the description is missing or too long. To try the skill, start Claude Code with
+long, the description is missing or too long, `auto` lacks the skill or carries a different
+description, or another skill names a skill. To try the skill, start Claude Code with
 `claude --plugin-dir .` and ask for something its description covers.
 
 ## Renaming or removing a skill

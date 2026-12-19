@@ -25,7 +25,9 @@ The repository is the Claude Code plugin `lxagents-template` and the marketplace
 | `.claude-plugin/plugin.json` | Plugin manifest: `name`, `displayName`, `version`, `description`, `author`, `repository`, `license`, `keywords` |
 | `.claude-plugin/marketplace.json` | Marketplace manifest: `name`, `owner`, one plugin entry with `"source": "./"` |
 | `skills/{skill-name}/SKILL.md` | One skill per folder, with optional files beside it (for example `references/`) |
-| `scripts/validate.sh` | Checks both manifests are JSON, every skill's frontmatter, and agent-doc frontmatter and unique file names |
+| `skills/auto/SKILL.md` | Index of every skill: title, id, description, trigger, untrigger; printed at session start |
+| `hooks/hooks.json` | SessionStart hook that prints `skills/auto/SKILL.md` |
+| `scripts/validate.sh` | Checks both manifests are JSON, every skill's frontmatter, that `auto` lists every skill with its own id and description, that no other skill names a skill, and agent-doc frontmatter and unique file names |
 | `scripts/init.sh` | Renames a fresh copy of the template; exits 0 with "already initialized" once the plugin has the target name |
 | `.claude/CLAUDE.md` | Imports `AGENTS.md` (`@../AGENTS.md`) and nothing else |
 | `wiki/` | Human guides and information pages, plain Markdown without frontmatter |

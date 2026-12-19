@@ -14,6 +14,7 @@ updated: 2026-12-14
 ## Implemented Capabilities
 
 - `skills/example-guide/`: the example skill, complete, see [[skill-format]]
+- `skills/auto/` and `hooks/hooks.json`: the skill index printed at session start, complete, see [[plugin-layout]]
 - Plugin and marketplace manifests: complete, see [[plugin-layout]]
 - `scripts/init.sh`: complete, see [[template-init]]
 

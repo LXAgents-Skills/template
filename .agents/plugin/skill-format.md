@@ -33,5 +33,5 @@ Each skill is one folder under `skills/` holding a `SKILL.md`. `scripts/validate
 ## Body
 
 - One subject, complete on its own. If the skill needs a fact from elsewhere, it states that fact itself.
-- Refer to other skills of this plugin by skill name (`use the example-guide skill`), never by file path into another skill's folder.
+- A skill never names another skill or a path into another skill's folder; it states the fact it needs. Only `skills/auto/SKILL.md` lists skills, and `scripts/validate.sh` fails when another skill names one.
 - Longer material goes in files beside `SKILL.md` (for example `skills/{skill-name}/references/{file}.md`), linked from the body with relative links.

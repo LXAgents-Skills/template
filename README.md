@@ -35,6 +35,7 @@ See [Install by git clone](wiki/guides/install-by-git-clone.md).
 
 | Skill | Use it when |
 |---|---|
+| `auto` | Every session: the index of every skill with its trigger and untrigger, printed at session start. |
 | `example-guide` | You are trying out this plugin, or want to see the shape every skill here takes. |
 
 Each skill's `description` says when to use it, so an agent picks it up on its own.
